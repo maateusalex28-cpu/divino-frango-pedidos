@@ -635,6 +635,8 @@ export default function PedidoApp() {
         const pedido = await lerStatusPedido(id);
         if (pedido && ["pendente", "aceito", "preparando", "pronto"].includes(pedido.status)) {
           setPedidoAtual(pedido);
+          // reabriu o site (ou o celular recarregou a página) com um pedido em andamento: volta direto para o acompanhamento
+          setTela("acompanhar");
         }
       } catch (e) {
         // sem problema, apenas não restaura o acompanhamento
