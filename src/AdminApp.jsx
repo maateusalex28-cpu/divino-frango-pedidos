@@ -2610,7 +2610,7 @@ export default function AdminApp() {
                 <Card style={{ marginBottom: 14 }}>
                   <div style={{ fontSize: 11.5, fontWeight: 700, color: C.orangeText, letterSpacing: 0.5, textTransform: "uppercase", marginBottom: 8 }}>Faturamento de hoje</div>
                   <div className="mono" style={{ fontSize: 30, fontWeight: 700, color: C.text, marginBottom: 8 }}>{fmt(relatorio.balcaoHoje)}</div>
-                  <div style={{ fontSize: 12, color: C.textSoft }}><Store size={11} style={{ verticalAlign: -1 }} /> Pedidos finalizados (site e loja)</div>
+                  <div style={{ fontSize: 12, color: C.textSoft }}><Store size={11} style={{ verticalAlign: -1 }} /> Pedidos do site e da loja</div>
                 </Card>
 
                 <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>

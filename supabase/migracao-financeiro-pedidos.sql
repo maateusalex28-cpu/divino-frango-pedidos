@@ -5,8 +5,8 @@
 --
 -- Regra:
 --  * Até o dia anterior à data de corte: continua valendo o "total do dia" lançado no Caixa.
---  * A partir da data de corte: o faturamento é a soma dos pedidos com status 'concluido'
---    (Finalizar pedido), por dia do pedido e forma de pagamento. Cancelados e recusados não entram.
+--  * A partir da data de corte: o faturamento é a soma de TODOS os pedidos (site e loja),
+--    por dia do pedido e forma de pagamento. Cancelados e recusados não entram.
 --  * Os lançamentos manuais de venda da data de corte em diante deixam de contar (evita somar duas vezes).
 --  * O valor é o total do pedido (inclui a taxa de entrega).
 -- Para mudar a data de corte, troque a data abaixo e rode este arquivo de novo.
@@ -44,11 +44,11 @@ begin
     ) x
     where x.d < fin_data_corte()
     union all
-    -- a partir da data de corte: pedidos FINALIZADOS (site e loja), automático
+    -- a partir da data de corte: todos os pedidos (site e loja), menos cancelados e recusados
     select coalesce(pe.data_pedido, (pe.created_at at time zone 'America/Sao_Paulo')::date) as d,
            fin_forma(pe.forma_pagamento) as forma, pe.total as v
     from public.pedidos pe
-    where pe.status = 'concluido'
+    where pe.status not in ('cancelado', 'recusado')
       and coalesce(pe.data_pedido, (pe.created_at at time zone 'America/Sao_Paulo')::date) >= fin_data_corte()
   ),
   vf as (
