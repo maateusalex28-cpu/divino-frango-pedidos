@@ -1586,6 +1586,22 @@ export default function AdminApp() {
     showToast(novo ? "Loja FECHADA — o site não recebe pedidos" : "Loja ABERTA — o site já recebe pedidos");
   };
 
+  // atendente: abre/fecha a loja pelo botão do topo (só mexe em loja_fechada, por função do banco)
+  const alternarLojaAtendente = async () => {
+    if (salvandoLoja) return;
+    const novo = !lojaFechada;
+    if (!window.confirm(novo ? "Fechar a loja? O site para de receber pedidos." : "Abrir a loja? O site volta a receber pedidos.")) return;
+    setSalvandoLoja(true);
+    const { error } = await supabase.rpc("alternar_loja", { p_fechada: novo });
+    setSalvandoLoja(false);
+    if (error) {
+      showToast(`Erro ao atualizar a loja: ${error.message}`);
+      return;
+    }
+    setLojaFechada(novo);
+    showToast(novo ? "Loja FECHADA — o site não recebe pedidos" : "Loja ABERTA — o site já recebe pedidos");
+  };
+
   // ---------- cupons de desconto ----------
   const [formCupom, setFormCupom] = useState({ codigo: "", tipo: "percentual", valor: "", validade: "", usosMaximos: "" });
 
@@ -1924,13 +1940,13 @@ export default function AdminApp() {
           </div>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             <button
-              onClick={() => perfil !== "atendente" && setTab("config")}
+              onClick={() => (perfil === "atendente" ? alternarLojaAtendente() : setTab("config"))}
               style={{
                 background: lojaFechada ? C.redSoft : C.greenSoft, color: lojaFechada ? C.red : C.green,
                 border: `1px solid ${lojaFechada ? C.red : C.green}`, borderRadius: 999, padding: "7px 11px",
                 fontSize: 11, fontWeight: 800, letterSpacing: 0.3,
               }}
-              aria-label={lojaFechada ? "Loja fechada — abrir configurações" : "Loja aberta — abrir configurações"}
+              aria-label={lojaFechada ? "Loja fechada — tocar para abrir" : "Loja aberta — tocar para fechar"}
             >
               {lojaFechada ? "🔴 FECHADA" : "🟢 ABERTA"}
             </button>
