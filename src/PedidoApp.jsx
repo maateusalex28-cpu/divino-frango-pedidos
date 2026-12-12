@@ -16,9 +16,6 @@ import fundoFrangoAsset from "./assets/frango-fundo.jpg";
 // foto de frango assado usada como fallback de imagem do produto "Frango Assado" (fornecida pelo cliente)
 import fotoFrangoProdutoAsset from "./assets/frango-produto.jpg";
 
-import fotoBebidaAsset from "./assets/padrao-bebida.jpg";
-import fotoAcompAsset from "./assets/padrao-acompanhamento.jpg";
-
 const BG_FRANGO_URL = fundoFrangoAsset;
 const FOTO_FRANGO_PRODUTO = fotoFrangoProdutoAsset;
 
@@ -27,11 +24,9 @@ const FOTO_FRANGO_PRODUTO = fotoFrangoProdutoAsset;
 const IMAGENS_PADRAO_PRODUTO = [
   // (removidas as fotos de farofa, linguiça e coxa, que davam 404, e a de maionese, que mostrava outro prato;
   // a lata de Coca agora só aparece para Coca, nunca para outro refrigerante)
-  { match: /frango|combo|lingui|coxa/i, url: FOTO_FRANGO_PRODUTO },
+  { match: /frango/i, url: FOTO_FRANGO_PRODUTO },
   { match: /arroz/i, url: "https://images.unsplash.com/photo-1625980319455-985e5442c5ae?auto=format&fit=crop&w=600&q=75" },
   { match: /coca/i, url: "https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=600&q=75" },
-  { match: /sprite|guaran|[áa]gua|refri|suco/i, url: fotoBebidaAsset },
-  { match: /farofa|maionese|beterraba|pepino|salada|polenta|batata|mandioca/i, url: fotoAcompAsset },
 ];
 // fotos do Supabase Storage chegam como PNG de 2-3 MB. Pedimos uma versão reduzida (WebP na largura
 // certa) pelo serviço de transformação de imagens do Supabase; se ele falhar, a tela cai para a original.
